@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Theater Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Irish+Grover&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="background"></div>
+<!--
+<div id="overlay"></div>
+<div id="loader"></div>
+-->
+
+<!-- Original Nav design
+<div id="navigation" class="navigation">
+    <nav id="navbar" class="navbar">
+        <a href="./index.html">Home</a>
+        <a href="/movies">Movies</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="#" id="open-login">Login</a>
+        <a href="#" id="open-register">Register</a>
+        <a href="/logout">Logout</a>
+        <a href="/find">Find Theater near you</a>
+    </nav>
+</div>
+<div id="login-modal" class="modal hidden">
+    <div class="modal-content">
+    <form id="login-form">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username"></input>
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password"></input>
+        <button id="login-btn">Login</button>
+    </form>
+    </div>
+</div>
+<div id="register-modal" class="hidden">
+    <form id="register-form">
+        <label for="create-email">Enter your email</label>
+        <input type="email" id="create-email" name="create-email"></input>
+        <label for="create-username">Create Username</label>
+        <input type="text" id="create-username" name="create-username"></input>
+        <label for="create-password">Create Password</label>
+        <input type="password" id="create-password"></input>
+        <button id="register-btn">Create Account</button>
+    </form>
+</div>
+-->
+
+<nav id="navbar" class="navbar">
+    <div class="nav-left">
+        <a href="./index.html">Home</a>
+        <a href="./myProfile.html">Profile</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/find">Find Theater near you</a>
+    </div>
+
+    <div class="nav-right">
+        <div id="user-info" style="display: none;">
+            <span>Welcome, <span id="current-user"></span></span>
+            <button id="logout-btn" class="logout-btn">Logout</button>
+        </div>
+        <div class="auth-dropdown" id="auth-links">
+            <a href="#" id="open-login">Login</a>
+            <a href="#" id="open-register">Register</a>
+
+            <!-- 👇 MOVE LOGIN MODAL HERE -->
+            <div id="login-modal" class="modal hidden">
+                <div class="modal-content">
+                    <form id="login-form">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" required>
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                        <button id="login-btn" type="submit">Login</button>
+                        <p style="font-size: 14px; margin-top: 10px; color: white;">Don't have an account? <a href="#" id="to-register" style="color: var(--tertiary-color); text-decoration: underline;">Register here</a></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 👇 MOVE REGISTER MODAL HERE -->
+            <div id="register-modal" class="modal hidden">
+                <div class="modal-content">
+                    <form id="register-form">
+                        <label for="create-email">Enter your email</label>
+                        <input type="email" id="create-email" required>
+                        <label for="create-username">Create Username</label>
+                        <input type="text" id="create-username" required>
+                        <label for="create-password">Create Password</label>
+                        <input type="password" id="create-password" required>
+                        <button id="register-btn" type="submit">Create Account</button>
+                        <p style="font-size: 14px; margin-top: 10px; color: white;">Already have an account? <a href="#" id="to-login" style="color: var(--tertiary-color); text-decoration: underline;">Login here</a></p>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<div id="app">
+    <div  id="container" class="container">
+        <div id="logo" class="logo"></div>
+        <div id="header" class="header">
+            Theater Tracker
+        </div>
+        <div id="content" class="content">
+            <h2>Do you have a movie you want to see in theaters but can't remember to keep track of its release?</h2>
+            <p>Use this app to keep track of your favorite movies and their release dates.</p>
+            <p>We can also use this app to find theaters near you and you can look for films by actors and directors names as well!</p>
+            <p>Get started to add a movie to your list and stay upto date with their release dates.</p>
+            <div id="movies">
+                <input id="searchBar" class="searchBar" type="text" placeholder="Search for a movie..." name="search">
+                <button type="button" id="searchButton" class="searchButton" name="search">Search</button>
+                <div class="results">
+                    <p>Search Results</p>
+                    <ul id="searchResults"></ul>
+                </div>
+                <h2>Recently Viewed</h2>
+                <div id="historyList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Movie Details Modal -->
+<div id="movie-details-modal" class="modal-overlay hidden">
+    <div class="modal-content-details">
+        <button id="close-details" class="close-btn">&times;</button>
+        <div id="movie-details-body">
+            <!-- Movie details will be rendered here -->
+        </div>
+        <div class="modal-actions">
+            <button id="add-to-favorites-btn">Add to Favorites</button>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="./dist/app.js"></script>
+</body>
+</html>

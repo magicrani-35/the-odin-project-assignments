@@ -1,0 +1,31 @@
+{
+  "name": "fullstackmess",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "private": true,
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^12.6.2",
+    "body-parser": "^2.2.2",
+    "connect-sqlite3": "^0.9.16",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "node-fetch": "^3.3.2",
+    "serpapi": "^2.2.1"
+  },
+  "devDependencies": {
+    "@types/express-session": "^1.18.2",
+    "@types/sanitize-html": "^2.16.1",
+    "typescript": "^6.0.2"
+  }
+}

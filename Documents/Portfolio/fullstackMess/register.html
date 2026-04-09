@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Irish+Grover&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Create Account</h1>
+<p>Please fill out the form below to create a new account.</p>
+<div id="auth-section">
+    <div id="register-form">
+        <input type="text" id="reg-username" placeholder="Username">
+        <input type="email" id="reg-email" placeholder="Email">
+        <input type="password" id="reg-password" placeholder="Password">
+        <button id="register-btn">Register</button>
+        <p>Already have an account? <a href="/login.html" id="show-login">Login</a></p>
+    </div>
+    <div id="user-info" style="display: none;">
+        <p>Welcome, <span id="current-user"></span>! <button id="logout-btn">Logout</button></p>
+    </div>
+</div>
+</body>
+</html>

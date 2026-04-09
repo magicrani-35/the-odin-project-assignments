@@ -1,0 +1,597 @@
+:root {
+    --primary-color: #271340;
+    --secondary-color: rgba(255, 255, 255, 0.18);
+    --tertiary-color: #6b929c;
+    --quaternary-color: rgba(40, 134, 143, 0.75);
+    --quinary-color: rgb(19 50 83 / 0.91);
+}
+
+body {
+    background-color: var(--primary-color);
+    margin: 0;
+}
+
+/*
+.navbar, a {
+    display: flex;
+    justify-content: space-evenly;
+    color: var(--quaternary-color);
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: var(--quinary-color);
+    width: 500px;
+    height: 500px;
+    max-width: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--secondary-color);
+    padding: 2rem;
+    border-radius: 8px;
+    width: 300px;
+    max-width: 90%;
+    box-shadow: 0 5px 15px var(--tertiary-color);
+}
+ */
+
+/* Navbar Layout */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: var(--quaternary-color);
+    color: var(--tertiary-color);
+}
+
+.nav-left a,
+.nav-right a {
+    margin: 0 0.5rem;
+    color: var(--tertiary-color);
+    text-decoration: none;
+    padding: 0.25rem;
+    font-size: 18px;
+}
+
+.nav-left a:hover,
+.nav-right a:hover {
+    text-decoration: paleturquoise underline;
+    color: var(--secondary-color);
+}
+
+.auth-dropdown {
+    position: relative;
+}
+
+/* Modal Wrapper */
+.modal {
+    position: absolute; /* dropdown-style */
+    top: calc(100% + 8px); /* Just below navbar */
+    right: 0; /* align to right edge of screen */
+    width: 300px;
+    background: var(--quaternary-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 3px 10px var(--tertiary-color);
+    z-index: 1000;
+}
+
+/* hide modal by default */
+.hidden {
+    display: none;
+}
+
+/* form styling */
+.modal-content label {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.modal-content input {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.3rem;
+    border-radius: 4px;
+    border: 1px solid var(--secondary-color);
+    color: #271340;
+}
+
+.modal-content button {
+    margin-top: 0.75rem;
+    padding: 0.4rem;
+    width: 100%;
+    background: var(--tertiary-color);
+    color: var(--secondary-color);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.modal-content button:hover {
+    background: var(--secondary-color);
+    color: var(--tertiary-color);
+}
+
+.header  {
+    font-size: 70px;
+    font-weight: 400;
+    font-style: normal;
+    margin-bottom: 10px;
+    font-family: "Irish Grover", system-ui;
+    color: var(--secondary-color);
+    padding: 40px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+}
+
+.content, h2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: "Roboto Slab", serif;
+    font-weight: 400;
+    font-size: 30px;
+    color: var(--quaternary-color);
+    font-style: normal;
+}
+
+p {
+    font-size: 20px;
+    text-align: center;
+    width: 500px;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+.searchBar, input, button {
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid;
+    border-color: var(--quaternary-color);
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--tertiary-color);
+}
+
+input {
+    background-color: var(--secondary-color);
+    color: var(--quaternary-color);
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    width: 200px;
+    height: 30px;
+    border: none;
+    outline: none;
+    transition: width 0.4s ease-in-out;
+}
+
+.searchButton {
+    background-color: var(--quaternary-color);
+    color: var(--secondary-color);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    animation: all 1.9s forwards;
+}
+
+.searchButton:hover {
+    background-color: var(--secondary-color);
+    color: var(--quaternary-color);
+    animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+.searchButton:active {
+    background-color: var(--secondary-color);
+    color: var(--quaternary-color);
+
+}
+
+.searchButton:focus {
+    outline: none;
+    border: 2px solid var(--quaternary-color);
+    background-color: var(--secondary-color);
+    color: var(--quaternary-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+
+.movieList {
+    display: inline-grid;
+    width: 200px;
+    gap: 20px;
+    padding: 20px;
+}
+
+#searchResults {
+    display: grid;
+    padding: 0;
+    width: 100%;
+    max-width: 600px;
+}
+
+.movie-item {
+    display: flex;
+    background-color: var(--secondary-color);
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    border: 1px solid transparent;
+}
+
+.movie-item:hover {
+    transform: scale(1.02);
+    background-color: rgba(255, 255, 255, 0.25);
+    border-color: var(--quaternary-color);
+}
+
+.movie-poster {
+    width: 92px;
+    height: 138px;
+    object-fit: cover;
+}
+
+.movie-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: left;
+    flex: 1;
+}
+
+.movie-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.movie-date {
+    font-size: 0.9rem;
+    color: var(--tertiary-color);
+    margin-bottom: 10px;
+}
+
+.movie-overview {
+    font-size: 0.85rem;
+    color: #ddd;
+    margin: 0;
+    line-height: 2.5;
+}
+
+#auth-section {
+    background-color: var(--secondary-color);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    width: 300px;
+}
+
+#auth-section input {
+    background-color: var(--secondary-color);
+    color: var(--quaternary-color);
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 10px;
+    width: 90%;
+}
+
+#auth-section button {
+    width: 100%;
+}
+
+#auth-section p {
+    font-size: 14px;
+    width: 100%;
+    padding: 0;
+    margin-top: 10px;
+}
+
+#auth-section a {
+    display: inline;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#register-form {
+}
+
+.favorite-movie {
+    background-color: var(--quaternary-color);
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.remove-btn {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    width: auto;
+    margin-bottom: 0;
+}
+
+.logout-btn {
+    background-color: var(--tertiary-color);
+    color: var(--secondary-color);
+    border: none;
+    padding: 5px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-left: 10px;
+}
+
+.logout-btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--tertiary-color);
+}
+
+#user-info {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-size: 1rem;
+}
+
+/*
+roboto-slab-<uniquifier> {
+                  font-family: "Roboto Slab", serif;
+                  font-optical-sizing: auto;
+                  font-weight: <weight>;
+                  font-style: normal;
+              }
+
+ */
+/* Movie Details Modal (Centered Overlay) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content-details {
+    background: var(--primary-color);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    border: 1px solid var(--tertiary-color);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+#movie-details-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.details-poster {
+    width: 150px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.details-info h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    font-family: "Irish Grover", system-ui;
+    color: var(--secondary-color);
+}
+
+.details-info p {
+    font-size: 0.9rem;
+    width: 100%;
+    padding: 5px 0;
+    margin: 5px 0;
+}
+
+.modal-actions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#add-to-favorites-btn {
+    padding: 10px 20px;
+    background-color: var(--quinary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#add-to-favorites-btn:hover {
+    background-color: var(--quaternary-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Profile Page Layout */
+.profile-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--secondary-color);
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.profile-header {
+    border-bottom: 2px solid var(--tertiary-color);
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+}
+
+.profile-header h1 {
+    font-family: "Irish Grover", system-ui;
+    color: var(--tertiary-color);
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.profile-content {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .profile-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-section h2 {
+    font-family: "Irish Grover", system-ui;
+    color: var(--tertiary-color);
+    border-bottom: 1px solid var(--quaternary-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.8rem;
+    text-align: left;
+}
+
+.history-list div {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.2s;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.history-list div:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.favorites-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    max-width: 800px;
+}
+
+.favorite-movie {
+    background: var(--quinary-color);
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid var(--quaternary-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+}
+
+.favorite-movie:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.favorite-movie img {
+    width: 100% !important;
+    height: 200px !important;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    object-fit: cover;
+}
+
+.favorite-movie .movie-info-small {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.favorite-movie .movie-title-small {
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.favorite-movie .movie-date-small {
+    font-size: 0.75rem;
+    color: var(--tertiary-color);
+}
+
+.remove-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.remove-btn:hover {
+    background: #cc0000;
+}
